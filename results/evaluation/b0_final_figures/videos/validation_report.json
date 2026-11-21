@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "protocol_sha256": "cdcde8e49925a8a7ed0af2560eff7eb2416e45e49cd78f5dec5911c5971715c3",
+  "contact_sheet_samples": [
+    0,
+    149,
+    299
+  ],
+  "sequences": {
+    "P1_13": {
+      "frames": 300,
+      "fps": 30,
+      "source_indices": [
+        0,
+        149,
+        299
+      ],
+      "rgb_mean_absolute_errors": [
+        2.9906117724867727,
+        3.418888888888889,
+        2.946792328042328
+      ],
+      "mesh_joint_max_abs_error_m": 9.5367431640625e-07,
+      "camera_mode": "tracking",
+      "floor_penetration_max_m": 0.0
+    },
+    "P5_39": {
+      "frames": 300,
+      "fps": 30,
+      "source_indices": [
+        0,
+        149,
+        299
+      ],
+      "rgb_mean_absolute_errors": [
+        2.815530753968254,
+        2.8824338624338623,
+        3.0478786375661375
+      ],
+      "mesh_joint_max_abs_error_m": 2.384185791015625e-07,
+      "camera_mode": "stable",
+      "floor_penetration_max_m": 0.0
+    },
+    "P7_54": {
+      "frames": 300,
+      "fps": 30,
+      "source_indices": [
+        0,
+        149,
+        299
+      ],
+      "rgb_mean_absolute_errors": [
+        2.8345882936507936,
+        2.934118716931217,
+        2.9967592592592593
+      ],
+      "mesh_joint_max_abs_error_m": 2.384185791015625e-07,
+      "camera_mode": "stable",
+      "floor_penetration_max_m": 0.0
+    },
+    "P8_67": {
+      "frames": 300,
+      "fps": 30,
+      "source_indices": [
+        0,
+        149,
+        299
+      ],
+      "rgb_mean_absolute_errors": [
+        3.1266947751322753,
+        3.904019510582011,
+        4.012825727513228
+      ],
+      "mesh_joint_max_abs_error_m": 1.52587890625e-05,
+      "camera_mode": "tracking",
+      "floor_penetration_max_m": 0.35297664312835286
+    },
+    "P9_72": {
+      "frames": 300,
+      "fps": 30,
+      "source_indices": [
+        0,
+        149,
+        299
+      ],
+      "rgb_mean_absolute_errors": [
+        3.0357142857142856,
+        3.469188161375661,
+        3.548411044973545
+      ],
+      "mesh_joint_max_abs_error_m": 1.52587890625e-05,
+      "camera_mode": "stable",
+      "floor_penetration_max_m": 0.0
+    }
+  }
+}
