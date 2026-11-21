@@ -18,7 +18,7 @@ its documented penetration remains visible; the saved robot motion and
 frozen ground convention are unchanged. The maximum saved penetration is
 0.353 m at local frame 264.
 
-`b0_sync_contact_sheet.png` and `.pdf` contain frames 0, 149, and 299 from
+`b0_sync_contact_sheet.png` contains frames 0, 149, and 299 from
 each completed MP4. Each video has a matching JSON metadata file with its
 source indices, paths, FPS, input and protocol hashes, and mesh agreement.
 `validation_report.json` records decoded RGB agreement at the three sampled

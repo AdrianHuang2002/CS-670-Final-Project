@@ -24,6 +24,7 @@ __pycache__/
 # Reproducible generated motion arrays and setup archive stay local.
 /outputs/
 /cs670_setup_bundle.zip
+/results/evaluation/b0_final_figures_download.zip
 
 # Keep small result reports, CSVs, YAML, and JSON provenance in Git.
 # Keep high-volume media, diagnostics, and job logs on research storage.

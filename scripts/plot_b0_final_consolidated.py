@@ -21,12 +21,18 @@ sys.path.insert(0, str(PROJECT / "scripts"))
 from gt_baseline.evaluation import (contact_coverage, derivative, foot_sliding,
                                     joint_dynamics, norm, rms, root_comparison)
 from gt_baseline.pipeline import read_manifest
-from plot_b0_v2_4 import HUMAN, ROBOT, SCALED, save, xyz_traj
+from plot_b0_v2_4 import HUMAN, ROBOT, SCALED, xyz_traj
 
 ORIGINAL = PROJECT / "results/evaluation/b0_v2_4"
 HOLDOUT = PROJECT / "results/evaluation/b0_holdout_v1"
 FROZEN = PROJECT / "configs/b0_protocol_frozen.yaml"
 DEFAULT_OUTPUT = PROJECT / "results/evaluation/b0_final_figures"
+
+
+def save(fig, stem):
+    stem.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(stem.with_suffix(".png"), dpi=210, bbox_inches="tight")
+    plt.close(fig)
 
 
 def sha(path):
@@ -64,7 +70,6 @@ def setup_style():
         "legend.fontsize": 8, "figure.titlesize": 14,
         "savefig.facecolor": "white", "axes.spines.top": False,
         "axes.spines.right": False, "grid.alpha": .22,
-        "pdf.fonttype": 42, "ps.fonttype": 42,
     })
 
 

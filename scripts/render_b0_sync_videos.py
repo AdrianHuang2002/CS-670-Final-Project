@@ -453,7 +453,6 @@ def contact_sheet(ids=IDS):
             sheet.paste(image, (col * cell_w, row * cell_h))
         cap.release()
     sheet.save(OUT / "b0_sync_contact_sheet.png")
-    sheet.save(OUT / "b0_sync_contact_sheet.pdf", resolution=150)
     (OUT / "b0_sync_contact_sheet.json").write_text(json.dumps(dict(
         sequence_ids=list(ids), local_frame_indices=list(samples), fps=30,
         frame_source="decoded final MP4 files"), indent=2))

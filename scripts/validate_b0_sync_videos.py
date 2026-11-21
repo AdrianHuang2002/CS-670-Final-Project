@@ -90,7 +90,6 @@ def main():
     sheet = OUT / "b0_sync_contact_sheet.png"
     with Image.open(sheet) as im:
         check(im.size == (2880, 1060), "contact sheet size")
-    check((OUT / "b0_sync_contact_sheet.pdf").is_file(), "contact sheet PDF missing")
     sheet_meta = json.loads((OUT / "b0_sync_contact_sheet.json").read_text())
     check(sheet_meta["sequence_ids"] == list(IDS) and
           sheet_meta["local_frame_indices"] == list(samples), "contact sheet mapping")

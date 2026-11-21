@@ -22,12 +22,11 @@ def same_number(actual, expected, label):
           f"{label}: plotted {actual}, validated {expected}")
 
 
-def check_pair(stem):
-    for suffix, header in ((".png", b"\x89PNG\r\n\x1a\n"), (".pdf", b"%PDF-")):
-        path = stem.with_suffix(suffix)
-        check(path.is_file() and path.stat().st_size > 1000, f"missing/empty {path}")
-        with path.open("rb") as stream:
-            check(stream.read(len(header)) == header, f"invalid {path}")
+def check_png(stem):
+    path = stem.with_suffix(".png")
+    check(path.is_file() and path.stat().st_size > 1000, f"missing/empty {path}")
+    with path.open("rb") as stream:
+        check(stream.read(8) == b"\x89PNG\r\n\x1a\n", f"invalid {path}")
 
 
 def main():
@@ -46,16 +45,15 @@ def main():
         ids = [entry if isinstance(entry, str) else entry["id"] for entry in entries]
         check(len(ids) == count and len(set(ids)) == count, f"{group} manifest size")
         expected_names = {f"{sid}_{kind}_gt" for sid in ids for kind in ("human", "g1")}
-        for suffix in ("png", "pdf"):
-            actual = {path.stem for path in (out / group).glob(f"*.{suffix}")}
-            check(actual == expected_names,
-                  f"{group} {suffix} names: missing={expected_names-actual}, extra={actual-expected_names}")
+        actual = {path.stem for path in (out / group).glob("*.png")}
+        check(actual == expected_names,
+              f"{group} PNG names: missing={expected_names-actual}, extra={actual-expected_names}")
         metrics = {name: csv_rows(spec["metrics_dir"] / filename) for name, filename in (
             ("human", "human_per_clip.csv"), ("robot", "robot_per_clip.csv"),
             ("root", "root_comparison_per_clip.csv"), ("contact", "contact_per_clip.csv"))}
         for sid in ids:
-            check_pair(out / group / f"{sid}_human_gt")
-            check_pair(out / group / f"{sid}_g1_gt")
+            check_png(out / group / f"{sid}_human_gt")
+            check_png(out / group / f"{sid}_g1_gt")
             key = f"{group}/{sid}"
             expected_values.add(key)
             figure = audit["figure_values"][key]
@@ -81,14 +79,13 @@ def main():
     check(set(audit["figure_values"]) == expected_values, "audit sequence coverage")
     names = set(audit["aggregate_plot_names"])
     check(len(names) == 7, "aggregate count")
-    for suffix in ("png", "pdf"):
-        actual = {path.stem for path in (out / "aggregate").glob(f"*.{suffix}")}
-        check(actual == names, f"aggregate {suffix} inventory")
+    actual = {path.stem for path in (out / "aggregate").glob("*.png")}
+    check(actual == names, "aggregate PNG inventory")
     for name in names:
-        check_pair(out / "aggregate" / name)
+        check_png(out / "aggregate" / name)
     check((audit["original_count"], audit["holdout_count"], audit["sequence_count"])
           == (18, 5, 23), "audit count")
-    print("PASS: 36 original, 10 holdout, 7 aggregate PNG/PDF pairs; "
+    print("PASS: 36 original, 10 holdout, 7 aggregate PNG figures; "
           "all audited numbers and input/protocol hashes match")
 
 

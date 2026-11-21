@@ -2,7 +2,7 @@
 
 This directory contains visualization-only figures for the 18 original B0
 sequences and five unseen holdout sequences. Each sequence has a human GT and
-Unitree G1 GT figure in both PNG and PDF. Seven aggregate comparisons cover
+Unitree G1 GT figure in PNG. PDF exports are omitted. Seven aggregate comparisons cover
 root trajectory error, path ratio, stance sliding, joint dynamics, contact
 coverage, ground penetration, and COM statistics.
 
@@ -15,6 +15,11 @@ plot-input SHA-256 hashes and the values shown in the sequence headers.
 The frozen GMR ground-reference offset was measured before pelvis scaling and
 subtracted after scaling. This known inconsistency is labeled on every G1
 figure. No vertical correction is applied.
+
+`../b0_final_figures_download.zip` contains every file in this directory,
+including PNG figures, five synchronized MP4s, metadata, and documentation.
+The ZIP is excluded from Git because generated media are kept in the local
+workspace.
 
 To reproduce on an allocated compute node from the project root:
 
