@@ -1,0 +1,67 @@
+{
+  "version": "analysis",
+  "manifest_sha256": "529bdac67ebea57c55f42a906d49b82c5deb8776e0b096d5e994286c1cb2a2c8",
+  "source_revisions": {
+    "EMDB": null,
+    "GMR": "fc171c87e6cdf4a9dd2ecb98279d3c400d881eee"
+  },
+  "gmr_configs": {
+    "P2_24": {
+      "path": "/scratch4/workspace/junyunhuang_umass_edu-adrian_tmp/GMR/general_motion_retargeting/ik_configs/smplx_to_g1.json",
+      "sha256": "db35f79822fb3bc712cd473d672e60bb91214528524d363e44d7c9da0c5cfc9b"
+    },
+    "P5_41": {
+      "path": "/scratch4/workspace/junyunhuang_umass_edu-adrian_tmp/GMR/general_motion_retargeting/ik_configs/smplx_to_g1.json",
+      "sha256": "db35f79822fb3bc712cd473d672e60bb91214528524d363e44d7c9da0c5cfc9b"
+    },
+    "P5_40": {
+      "path": "/scratch4/workspace/junyunhuang_umass_edu-adrian_tmp/GMR/general_motion_retargeting/ik_configs/smplx_to_g1.json",
+      "sha256": "db35f79822fb3bc712cd473d672e60bb91214528524d363e44d7c9da0c5cfc9b"
+    },
+    "P3_31": {
+      "path": "/scratch4/workspace/junyunhuang_umass_edu-adrian_tmp/GMR/general_motion_retargeting/ik_configs/smplx_to_g1.json",
+      "sha256": "db35f79822fb3bc712cd473d672e60bb91214528524d363e44d7c9da0c5cfc9b"
+    },
+    "P9_72": {
+      "path": "/scratch4/workspace/junyunhuang_umass_edu-adrian_tmp/GMR/general_motion_retargeting/ik_configs/smplx_to_g1.json",
+      "sha256": "db35f79822fb3bc712cd473d672e60bb91214528524d363e44d7c9da0c5cfc9b"
+    }
+  },
+  "robot_models": {
+    "P2_24": {
+      "path": "/scratch4/workspace/junyunhuang_umass_edu-adrian_tmp/GMR/assets/unitree_g1/g1_mocap_29dof.xml",
+      "sha256": "85a25128d42ad3cc8dd071c089806a2773a59ee0689edcc646aeb0201ae8f4c8"
+    },
+    "P5_41": {
+      "path": "/scratch4/workspace/junyunhuang_umass_edu-adrian_tmp/GMR/assets/unitree_g1/g1_mocap_29dof.xml",
+      "sha256": "85a25128d42ad3cc8dd071c089806a2773a59ee0689edcc646aeb0201ae8f4c8"
+    },
+    "P5_40": {
+      "path": "/scratch4/workspace/junyunhuang_umass_edu-adrian_tmp/GMR/assets/unitree_g1/g1_mocap_29dof.xml",
+      "sha256": "85a25128d42ad3cc8dd071c089806a2773a59ee0689edcc646aeb0201ae8f4c8"
+    },
+    "P3_31": {
+      "path": "/scratch4/workspace/junyunhuang_umass_edu-adrian_tmp/GMR/assets/unitree_g1/g1_mocap_29dof.xml",
+      "sha256": "85a25128d42ad3cc8dd071c089806a2773a59ee0689edcc646aeb0201ae8f4c8"
+    },
+    "P9_72": {
+      "path": "/scratch4/workspace/junyunhuang_umass_edu-adrian_tmp/GMR/assets/unitree_g1/g1_mocap_29dof.xml",
+      "sha256": "85a25128d42ad3cc8dd071c089806a2773a59ee0689edcc646aeb0201ae8f4c8"
+    }
+  },
+  "input_human": {
+    "P2_24": "09ddeb85d4ee087ecefa267647a9ec8031d2d0324bccf37d014b568a9ff1f331",
+    "P5_41": "48e436084aa0532baff9d969d6d07a395b6d0b16e618d9ecceeb2a9cfd87a210",
+    "P5_40": "b5e93ad67ca58d7becb0b28c6e7971a329ef0e8cddc6ea4300a01d70b5e197b5",
+    "P3_31": "1986382bc21256a4bafbe05cf637ea254cdc9a4ec9927f1ce5baaf7c586f4a6c",
+    "P9_72": "37747b8e243174e5b14878adbbcdefe84f7fc8b77fabe13310cda0efde5b29d3"
+  },
+  "input_robot": {
+    "P2_24": "6028953d432dcd7c78ed0fc0ce63917eaee8cf82756f9227e3ff5fdbb85f94e7",
+    "P5_41": "4d9de6a4e6bdd57f91d88a5999fd49054a71b2f31a15a27691fbfc72d66b9aca",
+    "P5_40": "7d89fd093a483d73321e20504387ee2315d9caa7c49c99f308a2f7ca75976e20",
+    "P3_31": "f19b534b0884ba319cda4d9ccad64cefeaf03eefb29c46ae506cbcc0a98c8e2e",
+    "P9_72": "c4752b59e4f5d217e6db8191defab43443160bf2465607dce0fad8ada9b89a03"
+  },
+  "implementation_sha256": "7c170475eebeb266dc1e5710724c94ba06355b18e5b378ce15092e688988c59b"
+}

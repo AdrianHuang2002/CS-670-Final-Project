@@ -1,0 +1,6 @@
+sequence_id,flight_frames,flight_both_feet_high,flight_near_but_fast,flight_ground_undefined,near_ground_either_fraction,slow_either_fraction,both_feet_height_above_ground_median_m
+P2_24,18,0,18,0,1.0,0.94,0.0
+P5_41,26,0,26,0,1.0,0.9133333333333333,0.0
+P5_40,53,0,53,0,1.0,0.8233333333333334,0.0
+P3_31,111,25,86,0,0.9166666666666666,0.6566666666666666,0.0
+P9_72,126,50,76,0,0.8333333333333334,0.6233333333333333,0.0
