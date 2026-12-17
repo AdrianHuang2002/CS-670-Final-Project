@@ -1,8 +1,0 @@
-# Unseen B0 holdout clips; selected before evaluating their motion metrics.
-# All use the default first 10 s of the longest contiguous valid run.
-sequences:
-  - P2_24  # long walking
-  - P5_41  # indoor jogging/workout
-  - P5_40  # indoor walk in a big circle
-  - P3_31  # outdoor workout, seated/climbing transition in first 10 s
-  - P9_72  # outdoor jumping

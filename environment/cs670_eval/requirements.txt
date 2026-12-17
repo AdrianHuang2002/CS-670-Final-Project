@@ -1,0 +1,7 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+joblib==1.6.0
+numpy==1.26.4
+pytest==8.4.2
+scipy==1.14.1
+smplx==0.1.28
+torch==2.3.1+cpu

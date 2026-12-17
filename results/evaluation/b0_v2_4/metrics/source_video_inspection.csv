@@ -1,7 +1,0 @@
-sequence_id,video_path,video_fps,inspected_frame_indices,status
-P4_37,/scratch4/workspace/junyunhuang_umass_edu-adrian_tmp/EMDB/P4/37_outdoor_run_circle/P4_37_outdoor_run_circle_video.mp4,30.0,15;75;135;195;255,decoded
-P8_67,/scratch4/workspace/junyunhuang_umass_edu-adrian_tmp/EMDB/P8/67_outdoor_workout_stretch/P8_67_outdoor_workout_stretch_video.mp4,30.0,15;75;135;195;255,decoded
-P6_47,/scratch4/workspace/junyunhuang_umass_edu-adrian_tmp/EMDB/P6/47_outdoor_run_slalom/P6_47_outdoor_run_slalom_video.mp4,30.0,15;75;135;195;255,decoded
-P3_28,/scratch4/workspace/junyunhuang_umass_edu-adrian_tmp/EMDB/P3/28_outdoor_walk_lunges/P3_28_outdoor_walk_lunges_video.mp4,30.0,15;75;135;195;255,decoded
-P9_75,/scratch4/workspace/junyunhuang_umass_edu-adrian_tmp/EMDB/P9/75_outdoor_slalom/P9_75_outdoor_slalom_video.mp4,30.0,15;75;135;195;255,decoded
-P6_46,/scratch4/workspace/junyunhuang_umass_edu-adrian_tmp/EMDB/P6/46_mvs_b/P6_46_mvs_b_video.mp4,30.0,15;75;135;195;255,decoded

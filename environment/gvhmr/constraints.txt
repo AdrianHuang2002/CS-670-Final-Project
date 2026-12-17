@@ -1,0 +1,6 @@
+numpy==1.23.5
+opencv-python==4.8.1.78
+scipy==1.10.1
+matplotlib==3.7.5
+pycolmap==3.10.0
+setuptools==75.8.0
