@@ -1,92 +1,64 @@
-# CS 670: EMDB ground-truth retargeting baseline
+# Beyond Pose Accuracy: does better human reconstruction give better humanoid motion?
 
-This project evaluates EMDB ground-truth SMPL motion and its GMR retargeting
-to Unitree G1. The B0 protocol is frozen in
-[`configs/b0_protocol_frozen.yaml`](configs/b0_protocol_frozen.yaml).
+CS 670 final project. We turn single-camera videos into motion for the Unitree G1 robot and measure how errors in the
+human reconstruction reach the robot. Two reconstruction methods, GVHMR and WHAM, are compared on 18 clips of the
+EMDB dataset.
 
-- [Pipeline setup and reproduction](README_GT_BASELINE.md)
-- [B0 environment setup and tested versions](cs670_setup/README_SETUP.md)
-- [Original 18-sequence B0 evaluation](results/evaluation/b0_v2_4/EVALUATION_REPORT.md)
-- [Five-sequence holdout validation](results/evaluation/b0_holdout_v1/VALIDATION_REPORT.md)
-- [Consolidated figure guide](results/evaluation/b0_final_figures/README.md)
-- [Synchronized video guide](results/evaluation/b0_final_figures/videos/README.md)
-- [Cleanup audit](results/evaluation/B0_CLEANUP_AUDIT.md) and [historical archive index](archive/b0_development/ARCHIVE_MANIFEST.md)
-
-## Reproduction map
-
-| Location | Purpose |
-| --- | --- |
-| `configs/b0_protocol_frozen.yaml` | Authoritative B0 definitions, thresholds, model references, and hashes. |
-| `configs/gt_sequences.yaml` | Original 18 EMDB windows. |
-| `configs/gt_holdout_sequences.yaml` | Five previously unseen validation windows. |
-| `src/gt_baseline/` and `scripts/` | SMPL reconstruction, GMR evaluation, diagnostics, and validators. |
-| `outputs/gt_human/`, `outputs/gt_g1/` | Local original motion NPZs, excluded from Git. |
-| `results/evaluation/b0_v2_3/` | Frozen contact masks, diagnostics, and original provenance. |
-| `results/evaluation/b0_v2_4/` | Canonical original 18-sequence metrics and analysis. |
-| `results/evaluation/b0_holdout_v1/` | Isolated holdout outputs, metrics, and provenance. |
-| `results/evaluation/b0_final_figures/` | Consolidated figures and synchronized video metadata; media stays local. |
-
-Use the existing `cs670_eval` environment for SMPL reconstruction, numerical
-tests, and static figures. Use `gmr` for GMR retargeting and MuJoCo video
-rendering. The setup procedure and observed package versions are in
-[`cs670_setup/README_SETUP.md`](cs670_setup/README_SETUP.md). The official
-licensed SMPL v1.1 models belong under
-`assets/body_models/smpl/SMPL_python_v.1.1.0/smpl/models/`; GMR's IK config
-and G1 XML are referenced from the adjacent `../GMR` repository by the frozen
-protocol. EMDB is read from adjacent `../EMDB`. Neither external repository
-should be edited for B0 reproduction.
-
-From the project root, validate the existing outputs before any regeneration:
-
-```bash
-../miniconda3/envs/cs670_eval/bin/python cs670_setup/check_b0_environment.py --env eval
-../miniconda3/envs/gmr/bin/python cs670_setup/check_b0_environment.py --env gmr
-../miniconda3/envs/cs670_eval/bin/python -m pytest -q tests
+```text
+EMDB video ──> GVHMR ──> human motion ──┐
+           └─> WHAM ───> human motion ──┼─> GMR ──> Unitree G1 motion ──> metrics
+EMDB ground truth ─────> human motion ──┘
 ```
 
-For full provenance, geometry, figures, and videos, use a current Slurm
-allocation. Replace `<jobid>` with its actual ID; do not reuse IDs printed in
-old execution reports:
+The robot motion made from the ground truth is called **B0**. It is the reference for the robot metrics: all three
+inputs use the same retargeting, so any difference comes from the human reconstruction.
+
+## Run the pipeline
+
+The code that runs the full experiment is on the
+[`clean-pipeline`](https://github.com/AdrianHuang2002/CS-670-Final-Project/tree/clean-pipeline) branch:
 
 ```bash
-srun --jobid=<jobid> --nodes=1 --ntasks=1 ../miniconda3/envs/cs670_eval/bin/python scripts/validate_b0_v2.py
-srun --jobid=<jobid> --nodes=1 --ntasks=1 ../miniconda3/envs/gmr/bin/python scripts/validate_b0_v2_4.py
-srun --jobid=<jobid> --nodes=1 --ntasks=1 ../miniconda3/envs/gmr/bin/python scripts/validate_b0_holdout.py
-srun --jobid=<jobid> --nodes=1 --ntasks=1 ../miniconda3/envs/cs670_eval/bin/python scripts/validate_b0_final_figures.py
-srun --jobid=<jobid> --nodes=1 --ntasks=1 env MUJOCO_GL=egl ../miniconda3/envs/gmr/bin/python scripts/validate_b0_sync_videos.py
+git clone --branch clean-pipeline https://github.com/AdrianHuang2002/CS-670-Final-Project.git
+cd CS-670-Final-Project
+./run.sh help
 ```
 
-To regenerate B0 numerical results from licensed assets, follow the exact
-stage and output commands in the [original evaluation report](results/evaluation/b0_v2_4/EVALUATION_REPORT.md)
-and [holdout validation report](results/evaluation/b0_holdout_v1/VALIDATION_REPORT.md),
-using a **new output directory** to preserve frozen results. The human stage
-runs `scripts/run_gt_baseline.py` under `cs670_eval`; GMR metrics run
-`scripts/evaluate_b0_v2.py` under `gmr`. Figure and video regeneration commands
-are in their guides linked above. Expensive reconstruction, retargeting,
-rendering, and bulk validation must run through Slurm rather than on the login
-node.
+Its README explains the setup, the licensed files you need, and how to run every stage.
 
-The frozen convention subtracts a clip-wide ground offset after GMR scales
-the root by 0.9. This causes an origin-dependent vertical bias; `P8_67` has a
-documented 0.353 m maximum floor penetration. This is a retained B0 result,
-not a corrected motion. Contact masks are heuristic, and kinematic G1 playback
-does not establish physical stability. See
-[`METRIC_DEFINITIONS.md`](results/evaluation/b0_v2_4/METRIC_DEFINITIONS.md)
-for formulas, units, and aggregation.
+## Results
 
-Historical `b0_v2`, `b0_v2_1`, and `b0_v2_2` records are archived **in place**
-because reports and provenance refer to their paths. The archive index lists
-them and records all cleanup decisions. The annotated `b0-frozen-v1` tag
-identifies the validated code and small numerical records; large local
-artifacts must be backed up separately to persistent research storage.
+Mean ± SD over 17 clips. P7_55 is left out because WHAM tracked the person in only 175 of its 300 frames. "Lower"
+counts the clips where each method had the lower value.
 
-The repository keeps source code, configuration, tests, reports, and small
-numerical/provenance tables. Licensed SMPL models, selected EMDB annotation
-copies, motion NPZs, rendered media, and Slurm logs remain in the local
-workspace and are excluded from Git. They are not deleted by this policy.
-Obtain EMDB and SMPL through their respective licenses before reproducing
-the pipeline. Keep the adjacent `EMDB` and `GMR` repositories read-only.
+| Metric | GVHMR | WHAM | B0 | Lower: GVHMR–WHAM |
+|---|---|---|---|---|
+| Human MPJPE (mm) | 64.1 ± 15.7 | 87.0 ± 26.8 | – | 15–2 |
+| Human root error (m) | 0.418 ± 0.315 | 0.670 ± 0.663 | – | 15–2 |
+| Human root velocity error (m/s) | 0.320 ± 0.112 | 0.523 ± 0.368 | – | 16–1 |
+| Human joint acceleration error (m/s²) | 5.44 ± 2.28 | 7.66 ± 3.33 | – | 17–0 |
+| Human foot sliding (m/s) | 0.035 ± 0.021 | 0.109 ± 0.038 | 0.099 ± 0.024 | 17–0 |
+| Robot root error vs. B0 (m) | 0.377 ± 0.282 | 0.605 ± 0.594 | – | 15–2 |
+| Robot joint error vs. B0 (rad) | 0.141 ± 0.036 | 0.138 ± 0.038 | – | 7–10 |
+| Robot joint acceleration (rad/s²) | 15.77 ± 7.94 | 15.23 ± 7.08 | 14.17 ± 5.77 | 7–10 |
+| Robot joint jerk (rad/s³) | 301 ± 179 | 295 ± 150 | 237 ± 103 | 10–7 |
+| Robot foot sliding (m/s) | 0.042 ± 0.018 | 0.100 ± 0.036 | 0.092 ± 0.022 | 17–0 |
 
-Run substantial processing through Slurm. This project currently resides in
-temporary scratch storage; copy important local artifacts to persistent
-research storage before that workspace expires.
+GVHMR reconstructs the human more accurately on almost every clip, but on the robot the two methods are close in
+joint error and smoothness. Lower human pose error does not always give better robot motion.
+
+## What is on this branch
+
+This branch holds the earlier ground-truth (B0) baseline study, which built and checked the reference used above:
+
+- [B0 setup and reproduction](README_GT_BASELINE.md) and [environment notes](cs670_setup/README_SETUP.md)
+- [B0 evaluation on the 18 clips](results/evaluation/b0_v2_4/EVALUATION_REPORT.md)
+- [Validation on 5 held-out clips](results/evaluation/b0_holdout_v1/VALIDATION_REPORT.md)
+- [B0 figures](results/evaluation/b0_final_figures/README.md)
+- Code in `src/gt_baseline/` and `scripts/`, settings in `configs/`
+
+## Credits
+
+This project builds on [GVHMR](https://github.com/zju3dv/GVHMR), [WHAM](https://github.com/yohanshin/WHAM),
+[GMR](https://github.com/YanjieZe/GMR), [EMDB](https://eth-ait.github.io/emdb/), SMPL and SMPL-X. Each has its own
+license. Data, model weights and body models are not included.
