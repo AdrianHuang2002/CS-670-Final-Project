@@ -49,7 +49,7 @@ joint error and smoothness. Lower human pose error does not always give better r
 
 ## Compute
 
-All runs used the Unity HPC cluster (Slurm) with one GPU, 4 CPU cores and 24–48 GB of memory per job.
+All runs used the Unity HPC cluster (Slurm). Each GPU job had one GPU, 4 CPU cores and 24–48 GB of memory.
 
 | Work | Hardware | Time |
 |---|---|---|
@@ -58,8 +58,8 @@ All runs used the Unity HPC cluster (Slurm) with one GPU, 4 CPU cores and 24–4
 | Environment checks; DPVO rebuild for the A16 | 1 V100; 1 A16 | 18 minutes; 5 minutes |
 | Ground truth, retargeting and metrics alone | CPU only, 1–4 cores | under a minute per clip |
 
-GPU memory was never the limit: both methods fit on a 16 GB card. Most of the time goes to the two reconstruction
-models; retargeting and evaluation need no GPU.
+Both methods ran on a single 16 GB GPU. Most of the time goes to the two reconstruction models; retargeting and
+evaluation need no GPU.
 
 ## What is on this branch
 
