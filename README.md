@@ -47,19 +47,10 @@ counts the clips where each method had the lower value.
 GVHMR reconstructs the human more accurately on almost every clip, but on the robot the two methods are close in
 joint error and smoothness. Lower human pose error does not always give better robot motion.
 
-## Compute
+## Hardware
 
-All runs used the Unity HPC cluster (Slurm). Each GPU job had one GPU, 4 CPU cores and 24–48 GB of memory.
-
-| Work | Hardware | Time |
-|---|---|---|
-| GVHMR and WHAM on 17 clips, with retargeting and evaluation | 1 NVIDIA A16 (16 GB), AMD EPYC 9354 | about 4 GPU hours over 3 jobs; 10–15 minutes per clip |
-| GVHMR and WHAM on the P1_13 pilot clip | 1 NVIDIA V100 (16 GB) | 5.5 minutes |
-| Environment checks; DPVO rebuild for the A16 | 1 V100; 1 A16 | 18 minutes; 5 minutes |
-| Ground truth, retargeting and metrics alone | CPU only, 1–4 cores | under a minute per clip |
-
-Both methods ran on a single 16 GB GPU. Most of the time goes to the two reconstruction models; retargeting and
-evaluation need no GPU.
+GVHMR and WHAM ran on one NVIDIA A16 GPU (16 GB VRAM) with 4 CPU cores and 48 GB of RAM. The other stages need only
+a CPU.
 
 ## What is on this branch
 
